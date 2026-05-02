@@ -1,0 +1,113 @@
+openapi: 3.0.1
+info:
+  title: Test Azure Copilot Function App
+  version: 1.0.0
+  description: Swagger definition for deployed Azure Function App endpoints
+
+servers:
+  - url: https://func-wwic-uat-westus.azurewebsites.net/api
+
+paths:
+  /chat:
+    post:
+      summary: Chat with Azure OpenAI
+      operationId: chatApi
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - message
+              properties:
+                message:
+                  type: string
+                  example: Hello, how are you?
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reply:
+                    type: string
+                    example: I am doing well. How can I help you?
+                  model:
+                    type: string
+                    example: gpt-4o
+                  usage:
+                    type: object
+                    properties:
+                      prompt_tokens:
+                        type: integer
+                        example: 15
+                      completion_tokens:
+                        type: integer
+                        example: 20
+                      total_tokens:
+                        type: integer
+                        example: 35
+        '400':
+          description: Missing input
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Missing 'message' in request body.
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Internal server error
+
+  /health:
+    get:
+      summary: Health check
+      operationId: healthApi
+      responses:
+        '200':
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: healthy
+                  openai_connected:
+                    type: boolean
+                    example: true
+                  model:
+                    type: string
+                    example: gpt-4o
+                  test_reply:
+                    type: string
+                    example: OK
+        '500':
+          description: Unhealthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: unhealthy
+                  openai_connected:
+                    type: boolean
+                    example: false
+                  error:
+                    type: string
+                    example: Authentication failed

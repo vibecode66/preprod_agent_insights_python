@@ -1,0 +1,63 @@
+openapi: 3.0.0
+
+info:
+  title: SQL Test API
+  description: API to test SQL connectivity from Azure Function App
+  version: 1.0.0
+
+servers:
+  - url: https://func-wwic-uat-westus.azurewebsites.net/api
+    description: Azure Function App (UAT)
+
+paths:
+  /sqltest:
+    get:
+      summary: SQL test
+      operationId: sqlTestApi
+      description: Executes a test SQL query and returns top records from dbo.Cases
+      responses:
+        '200':
+          description: SQL test succeeded
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  sql_connected:
+                    type: boolean
+                    example: true
+                  query:
+                    type: string
+                    example: SELECT TOP 10 * FROM dbo.Cases;
+                  row_count:
+                    type: integer
+                    example: 10
+                  rows:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                    example:
+                      - CaseId: 50000013265049
+                        CaseNumber: "5-0000013265049"
+                      - CaseId: 0
+                        Program: "EA Direct"
+
+        '500':
+          description: SQL test failed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: failed
+                  error:
+                    type: string
+                    example: Database connection error
+
+components: {}

@@ -1,0 +1,176 @@
+openapi: 3.0.1
+
+info:
+  title: NL2SQL Azure Function App API
+  version: 1.0.0
+  description: Swagger definition for Azure Function App NL2SQL endpoint
+
+servers:
+  - url: https://func-wwic-uat-westus.azurewebsites.net/api
+
+paths:
+  /nl2sql:
+    post:
+      summary: Convert natural language to SQL and return SQL Server results
+      operationId: nl2sqlApi
+      description: Accepts a natural language prompt, generates a SELECT-only SQL query, executes it on SQL Server, and returns the results.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - message
+              properties:
+                message:
+                  type: string
+                  example: give the top 10 records from Cases table
+      responses:
+        '200':
+          description: Successful SQL execution
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  user_prompt:
+                    type: string
+                    example: give the top 10 records from Cases table
+                  generated_sql:
+                    type: string
+                    example: SELECT TOP 10 * FROM dbo.Cases;
+                  row_count:
+                    type: integer
+                    example: 10
+                  rows:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                    example:
+                      - CaseId: 50000013265049
+                        CaseNumber: "5-0000013265049"
+                        Program: "EA Direct"
+                      - CaseId: 50000013265050
+                        CaseNumber: "5-0000013265050"
+                        Program: "EA Direct"
+
+        '400':
+          description: Invalid input or blocked SQL
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: failed
+                  error:
+                    type: string
+                    example: Only SELECT queries are allowed.
+                  generated_sql:
+                    type: string
+                    example: UPDATE dbo.Cases SET Status = 'Closed'
+
+        '500':
+          description: Server or SQL execution error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: failed
+                  error:
+                    type: string
+                    example: Database connection error
+
+  /health:
+    get:
+      summary: OpenAI health check
+      operationId: healthApi
+      responses:
+        '200':
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: healthy
+                  openai_connected:
+                    type: boolean
+                    example: true
+                  model:
+                    type: string
+                    example: gpt-4o
+                  test_reply:
+                    type: string
+                    example: OK
+
+        '500':
+          description: Unhealthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: unhealthy
+                  openai_connected:
+                    type: boolean
+                    example: false
+                  error:
+                    type: string
+                    example: Authentication failed
+
+  /sqltest:
+    get:
+      summary: SQL connectivity test
+      operationId: sqlTestApi
+      responses:
+        '200':
+          description: SQL connection successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  query:
+                    type: string
+                    example: SELECT TOP 10 * FROM dbo.Cases;
+                  row_count:
+                    type: integer
+                    example: 10
+                  rows:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+
+        '500':
+          description: SQL test failed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: failed
+                  error:
+                    type: string
+                    example: Database connection error
+
+components: {}

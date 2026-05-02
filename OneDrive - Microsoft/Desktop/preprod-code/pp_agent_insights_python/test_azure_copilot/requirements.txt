@@ -1,0 +1,8 @@
+azure-functions
+openai>=1.0.0
+azure-identity
+pyodbc
+
+# Optional but recommended for stability & parsing
+pandas
+python-dateutil

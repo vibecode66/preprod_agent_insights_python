@@ -1,0 +1,17 @@
+Given the database schema below and the user's analytics question,
+generate a single, safe SQL Server SELECT query that answers the question.
+
+=== DATABASE SCHEMA ===
+{schema_context}
+
+=== SEMANTIC MAPPINGS ===
+{semantic_context}
+
+=== USER QUESTION ===
+{user_question}
+
+Remember:
+- Use aggregation functions (COUNT, SUM, AVG, MIN, MAX).
+- Use TOP {max_rows} to limit rows.
+- Use only the tables and columns from the schema above.
+- Return ONLY the raw SQL. No markdown, no explanation.

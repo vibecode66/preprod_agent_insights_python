@@ -1,0 +1,12 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "AZURE_OPENAI_ENDPOINT": "https://<your-resource>.openai.azure.com/",
+    "AZURE_OPENAI_MODEL": "<your-deployment-name>",
+    "AZURE_OPENAI_API_VERSION": "2024-12-01-preview",
+    "AZURE_OPENAI_USE_MANAGED_IDENTITY": "true",
+    "AZURE_OPENAI_MANAGED_IDENTITY_CLIENT_ID": "<your-managed-identity-client-id>"
+  }
+}
